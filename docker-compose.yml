@@ -2,7 +2,9 @@ services:
   frontend:
     build: ./frontend
     ports: ["5173:5173"]
-    depends_on: [backend]
+    depends_on:
+      backend:
+        condition: service_started
   backend:
     build: ./backend
     ports: ["3000:3000"]
@@ -10,14 +12,30 @@ services:
       MONGODB_URI: mongodb://mongo:27017/energy
       REDIS_URL: redis://redis:6379
       MQTT_URL: mqtt://mosquitto:1883
-    depends_on: [mongo, redis, mosquitto]
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
   mongo:
     image: mongo:7
     restart: unless-stopped
     volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
   mosquitto:
     image: eclipse-mosquitto:2
     restart: unless-stopped
@@ -27,6 +45,8 @@ services:
   simulator:
     build: ./simulator
     restart: unless-stopped
-    depends_on: [mosquitto]
+    depends_on:
+      mosquitto:
+        condition: service_started
 volumes:
   mongo_data:
