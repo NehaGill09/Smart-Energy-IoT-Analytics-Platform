@@ -17,7 +17,7 @@ cd Smart-Energy-IoT-Analytics-Platform
 docker compose up --build
 ```
 Dashboard: http://localhost:5173  
-Health: http://localhost:3000/health  
+Health: http://localhost:3000/api/health  
 API: `/api/energy/summary`, `/api/energy/devices`, `/api/energy/readings?limit=60`
 
 ## Pipeline
