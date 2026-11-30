@@ -1,32 +1,37 @@
 # Smart Energy IoT Analytics Platform
 
-A full-stack smart-building energy monitoring demo with simulated meters, MQTT telemetry, a NestJS API, a React + TypeScript dashboard, MongoDB persistence, Redis caching, and Docker Compose.
+Full-stack smart-building dashboard with synthetic MQTT meter telemetry, NestJS API, MongoDB persistence, Redis caching, and React visualization.
 
-> **Project status:** initial scaffold and dashboard/API foundations. Data is synthetic. Services have not yet been launched or integration-tested in this environment.
+## Stack
+- React, TypeScript, Vite, Recharts
+- NestJS REST API + MQTT subscriber
+- Mosquitto MQTT broker
+- MongoDB/Mongoose, Redis
+- Docker Compose, Python/Paho telemetry publisher
+
+## Start all services
+Requires Docker Desktop or Docker Engine + Compose.
+```bash
+git clone https://github.com/NehaGill09/Smart-Energy-IoT-Analytics-Platform.git
+cd Smart-Energy-IoT-Analytics-Platform
+docker compose up --build
+```
+Dashboard: http://localhost:5173  
+Health: http://localhost:3000/health  
+API: `/api/energy/summary`, `/api/energy/devices`, `/api/energy/readings?limit=60`
+
+## Pipeline
+The simulator emits synthetic meter readings on `energy/telemetry/{deviceId}` every three seconds. The API subscribes to `energy/telemetry/+`, validates basic fields, stores each packet in MongoDB, and invalidates the cached summary in Redis. Dashboard polls the API every five seconds. Redis summary cache TTL is five seconds.
 
 ## Architecture
-- **Web:** React, TypeScript, Vite, Recharts
-- **API:** NestJS, REST, WebSockets
-- **Telemetry:** MQTT (Mosquitto) + Python simulator
-- **Data:** MongoDB, Redis
-- **Local environment:** Docker Compose
-
-## Quick start
-1. Install Docker Desktop.
-2. Clone this repository.
-3. From its root, run `docker compose up --build`.
-4. Open the frontend at http://localhost:5173 and API at http://localhost:3000.
-
-The dashboard currently includes demo readings and an API connection status view. MQTT simulator and database wiring are scaffolded for the next build stage.
-
-## Folder map
-```
-frontend/      React dashboard
-backend/       NestJS API
-simulator/     synthetic MQTT sensor publisher
-mqtt/          Mosquitto configuration
-docs/          architecture notes
+```mermaid
+flowchart LR
+ SIM[Python publisher] --> MQTT[Mosquitto]
+ MQTT --> API[NestJS]
+ API --> DB[(MongoDB)]
+ API --> CACHE[(Redis)]
+ API --> UI[React dashboard]
 ```
 
-## Safety / data note
-This project uses synthetic energy telemetry only. It is not connected to real meters, buildings, or utility accounts. UI previews in `screenshots/` are illustrative mockups, not captures of a running app.
+## Important status disclosure
+All energy readings are simulated and non-real. This repository has been wired for end-to-end local operation, but Docker startup, dependency installation, builds, and tests have **not yet been run in this chat environment**. Preview artwork is illustrative, not a screenshot captured from the running app.
