@@ -1,1 +1,9 @@
-import {Controller,Get} from '@nestjs/common'; @Controller('api/energy') export class EnergyController{@Get('summary') summary(){return {energyTodayKwh:1284,currentLoadKw:42.8,estimatedCostUsd:192.6,carbonSavedKg:186,source:'demo fixture'};} @Get('devices') devices(){return [{id:'meter-001',name:'HVAC · Floor 2',area:'North wing',kw:8.42,status:'normal'},{id:'meter-002',name:'Lighting · Lobby',area:'Ground floor',kw:2.18,status:'normal'},{id:'meter-003',name:'Server room meter',area:'Floor 1',kw:12.76,status:'elevated'},{id:'meter-004',name:'Smart plug · Lab 04',area:'Floor 3',kw:0.86,status:'normal'},{id:'meter-005',name:'Elevator bank',area:'Core',kw:3.10,status:'normal'}];}}
+import { Controller, Get, Query } from '@nestjs/common';
+import { EnergyService } from './energy.service';
+@Controller('api/energy')
+export class EnergyController {
+  constructor(private readonly energy: EnergyService) {}
+  @Get('summary') summary() { return this.energy.summary(); }
+  @Get('devices') devices() { return this.energy.devices(); }
+  @Get('readings') readings(@Query('limit') limit?: string) { return this.energy.readings(limit); }
+}
