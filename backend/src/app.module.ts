@@ -1,0 +1,1 @@
+import {Module} from '@nestjs/common'; import {HealthController} from './health.controller'; import {EnergyController} from './energy.controller'; @Module({controllers:[HealthController,EnergyController]}) export class AppModule{}
