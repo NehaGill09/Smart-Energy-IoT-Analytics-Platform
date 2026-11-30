@@ -1,0 +1,1 @@
+import {Controller,Get} from '@nestjs/common'; @Controller('api/health') export class HealthController{@Get() status(){return {status:'ok',service:'energy-api',version:'0.1.0',note:'synthetic telemetry demo'};}}
