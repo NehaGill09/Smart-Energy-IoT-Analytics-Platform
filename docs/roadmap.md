@@ -1,0 +1,14 @@
+# Roadmap
+- [x] Repository structure and dashboard foundation
+- [x] React + TypeScript UI
+- [x] NestJS fixture endpoints
+- [x] Docker Compose services (MongoDB, Redis, MQTT broker)
+- [x] Synthetic MQTT publisher
+- [ ] API-driven dashboard data
+- [ ] MQTT subscriber / ingestion service
+- [ ] MongoDB reading persistence
+- [ ] WebSocket telemetry push
+- [ ] Redis cache + aggregation
+- [ ] Alerts and device-health rules
+- [ ] Automated tests and real screenshot capture
+- [ ] Cloud deployment
